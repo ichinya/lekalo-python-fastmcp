@@ -1,20 +1,26 @@
 {
   "schema": "lekalo/contract-rules/v1",
   "requires": [
-    "mcp.tools/v1"
+    "mcp.tool-registrations/v1"
   ],
   "bindings": {
-    "python.decorated-object/v1": {
-      "capability": "mcp.tools/v1",
-      "fact": "tools",
+    "python.tool-registration/v1": {
+      "capability": "mcp.tool-registrations/v1",
+      "fact": "tool_registrations",
       "files": [
         "server.py",
         "main.py"
       ],
-      "constructor": "fastmcp.FastMCP",
-      "methods": {
-        "tool": "tool"
-      }
+      "constructors": [
+        "fastmcp.FastMCP",
+        "mcp.server.fastmcp.FastMCP"
+      ],
+      "decorator_methods": [
+        "tool"
+      ],
+      "register_methods": [
+        "add_tool"
+      ]
     }
   },
   "checks": [
@@ -23,23 +29,130 @@
       "schema": {
         "type": "object",
         "required": [
-          "tools"
+          "tool_registrations"
         ],
         "properties": {
-          "tools": {
-            "type": "array",
-            "minItems": 1,
-            "uniqueItems": true,
-            "items": {
-              "type": "object",
-              "required": [
-                "name"
-              ],
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1
+          "tool_registrations": {
+            "type": "object",
+            "required": [
+              "static_tools",
+              "dynamic_registrations",
+              "static_count",
+              "dynamic_count",
+              "total_sites",
+              "duplicate_static_names",
+              "names_statically_known",
+              "uncertainty"
+            ],
+            "properties": {
+              "static_tools": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "path",
+                    "line",
+                    "receiver",
+                    "mechanism"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "line": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "receiver": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mechanism": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
                 }
+              },
+              "dynamic_registrations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "line",
+                    "receiver",
+                    "mechanism",
+                    "context",
+                    "reason"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "line": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "receiver": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mechanism": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "context": {
+                      "enum": [
+                        "top-level",
+                        "loop",
+                        "conditional",
+                        "context-manager"
+                      ]
+                    },
+                    "reason": {
+                      "enum": [
+                        "dynamic-tool-name",
+                        "dynamic-registration-options",
+                        "loop-registration",
+                        "conditional-registration"
+                      ]
+                    }
+                  }
+                }
+              },
+              "static_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dynamic_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total_sites": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "duplicate_static_names": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "names_statically_known": {
+                "type": "boolean"
+              },
+              "uncertainty": {
+                "enum": [
+                  "none",
+                  "dynamic-tool-names",
+                  "control-flow-dependent"
+                ]
               }
             }
           }
