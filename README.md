@@ -1,10 +1,16 @@
 # lekalo-python-fastmcp
 
-Декларативный data-only пакет FastMCP для [Lekalo](https://github.com/ichinya/lekalo). Для `runtime check` он поставляет правила `mcp.tools/v1`, а для `scan` — схему наблюдаемых регистраций `fastmcp-tools`. Статический анализ Python-кода и извлечение регистраций FastMCP реализованы в [lekalo-python](https://github.com/ichinya/lekalo-python). Потребитель переносимых правил может использовать любой runtime с поддержкой `mcp.tools/v1`.
+Декларативный data-only пакет FastMCP для [Lekalo](https://github.com/ichinya/lekalo). Для `runtime check` он поставляет правила `mcp.tool-registrations/v1`, а для `scan` — схему наблюдаемых регистраций `fastmcp-tools`. Статический анализ Python-кода и извлечение регистраций FastMCP реализованы в [lekalo-python](https://github.com/ichinya/lekalo-python). Потребитель переносимых правил может использовать любой runtime с поддержкой `mcp.tool-registrations/v1`.
 
 ## Portable rules
 
-Select `gh/ichinya/lekalo-python-fastmcp` in the component rules. The package supplies `contracts/tools.json` for `mcp.tools/v1`. This opt-in check requires at least one uniquely named tool registered by a direct `@server.tool()` decorator in `main.py` or `server.py`.
+Select `gh/ichinya/lekalo-python-fastmcp` in the component rules. The package supplies `contracts/tools.json` for `mcp.tool-registrations/v1` via `python.tool-registration/v1`. This opt-in check requires at least one tool registration site (`total_sites >= 1`) with no duplicate static tool names in `main.py` or `server.py`. It recognizes:
+
+- direct `@server.tool()` / `@server.tool(name="...")` decorators;
+- programmatic `server.add_tool(...)` calls with provable literal names (`server.add_tool(fn, name="...")`, `server.add_tool(fn)`, `server.add_tool(Tool(name="..."))`, `server.add_tool(Tool.from_function(...))`);
+- dynamic/loop/conditional registrations (for example `for descriptor in build_tool_descriptors(spec): server.add_tool(SpecTool(...))`), recording exact file/line sites with explicit uncertainty (`names_statically_known: false`, `uncertainty: "dynamic-tool-names"` or `"control-flow-dependent"`) without pretending static name completeness.
+
+Strict consumers that require statically known tool names only can either assert `names_statically_known: true` on `mcp.tool-registrations/v1` or bind `mcp.tools/v1` directly.
 
 ## Observed tool registrations
 
