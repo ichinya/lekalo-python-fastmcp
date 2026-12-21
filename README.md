@@ -8,4 +8,6 @@ Select `gh/ichinya/lekalo-python-fastmcp` in the component rules. The package su
 
 ## Observed tool registrations
 
-`evidence/` is the data-only package for the `fastmcp-tools` observed family in Target Protocol 1.4.0. Pin it in the project's `lekalo.evidence.json`. The payload keeps the tool name, registration path, and registration line verified by the public Python scanner (`lekalo-python`). Unsupported registration paths make coverage partial.
+`evidence/` is the data-only package for the `fastmcp-tools` observed family in Target Protocol 1.4.0. Pin it in the project's `lekalo.evidence.json`. The static Python scanner (`lekalo-python`) extracts verified `mcp.server.fastmcp.FastMCP` (and `fastmcp.FastMCP`) server/tool registrations across import aliases, provable subclasses, literal `@server.tool()` / explicit name / description declarations, provable parameter and return annotations, and unconditionally called nested registration functions. Lookalikes, local shadows, rebinding, wrappers, dynamic names, mutable registries, conditional registrations, and uncalled registrars record explicit uncertainty and `coverage: "partial"`.
+
+Every emitted payload preserves the `runtime-catalog-unobserved` and `static-analysis-only` limitations so reports never present static evidence as an observed live `tools/list` runtime catalog. When `fastmcp-tools` is not enabled in `lekalo.evidence.json`, the generic Python scan runs unchanged.
