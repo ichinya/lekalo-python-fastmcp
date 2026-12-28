@@ -2,5 +2,21 @@
   "runtime": "gh/ichinya/lekalo-python#6af904b06fda6e39da6782ec40dd7e8a81415c03",
   "path": "server.py",
   "valid": "from fastmcp import FastMCP\ns = FastMCP('tools')\n@s.tool()\ndef health(): pass",
-  "invalid": "from fastmcp import FastMCP\ns = FastMCP('tools')\ndef health(): pass"
+  "invalid": "from fastmcp import FastMCP\ns = FastMCP('tools')\ndef health(): pass",
+  "cases": [
+    {
+      "source": "from fastmcp import FastMCP\ns = FastMCP('tools')\nif __name__ == \"__main__\":\n    @s.tool()\n    def health(): pass",
+      "export": {
+        "rule": "registered-tools",
+        "expect": {
+          "/tool_registrations/dynamic_count": 1,
+          "/tool_registrations/static_count": 0,
+          "/tool_registrations/uncertainty": "control-flow-dependent"
+        }
+      }
+    }
+  ],
+  "incompatible": [
+    "gh/ichinya/lekalo-python#8e419887f529fef35219f1a05ae7db7934242fc1"
+  ]
 }

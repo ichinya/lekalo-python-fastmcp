@@ -1,5 +1,7 @@
 # lekalo-python-fastmcp
 
+The root rules require `lekalo-python` >=0.3.3 and <1.0.0. Conditional tool registrations count as dynamic sites with control-flow uncertainty.
+
 Декларативный data-only пакет FastMCP для [Lekalo](https://github.com/ichinya/lekalo). Для `runtime check` он поставляет правила `mcp.tool-registrations/v1`, а для `scan` — схему наблюдаемых регистраций `fastmcp-tools`. Статический анализ Python-кода и извлечение регистраций FastMCP реализованы в [lekalo-python](https://github.com/ichinya/lekalo-python). Потребитель переносимых правил может использовать любой runtime с поддержкой `mcp.tool-registrations/v1`.
 
 ## Portable rules

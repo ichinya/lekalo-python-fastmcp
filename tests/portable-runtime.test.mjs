@@ -67,7 +67,7 @@ test('accepts decorators, literal add_tool, and dynamic loop add_tool with expli
     ].join('\n'),
   );
   const locked = run(['lock']).lock.components.app;
-  assert.equal(locked.rules[0].manifest.version, '0.3.0');
+  assert.equal(locked.rules[0].manifest.version, '0.3.1');
   run(['lock', '--offline']);
   run(['check', '--component', 'app']);
 
