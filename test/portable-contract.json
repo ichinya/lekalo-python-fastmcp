@@ -1,5 +1,5 @@
 {
-  "runtime": "gh/ichinya/lekalo-python#864e1d9e189de74242997a4507654cb228e151f4",
+  "runtime": "gh/ichinya/lekalo-python#6af904b06fda6e39da6782ec40dd7e8a81415c03",
   "path": "server.py",
   "valid": "from fastmcp import FastMCP\ns = FastMCP('tools')\n@s.tool()\ndef health(): pass",
   "invalid": "from fastmcp import FastMCP\ns = FastMCP('tools')\ndef health(): pass"
