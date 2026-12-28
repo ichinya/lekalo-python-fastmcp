@@ -91,7 +91,7 @@ jobs:
         if: runner.os == 'Linux'
         env:
           LEKALO_PYTHON_RUNTIME_DIR: ${{ github.workspace }}/.ci/python-scanner
-        run: node --test .ci/candidate/tests/portable-runtime.test.mjs
+        run: python3 -B .ci/candidate/tests/test_portable_runtime.py
       - name: Remove the CI-only AppArmor launcher prerequisite
         if: always() && runner.os == 'Linux'
         timeout-minutes: 1

@@ -23,10 +23,6 @@ jobs:
           ref: aa36ac2a29ac4307f4190bed9f74dc66ed9a7e3e
           path: .ci/forward-host
           persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24.x
-          package-manager-cache: false
       - name: Download and verify the published Linux x86_64 CLI
         run: |
           set -euo pipefail
@@ -47,7 +43,7 @@ jobs:
           bash .ci/forward-host/.github/ci/bwrap-apparmor.sh load
           /usr/bin/bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc /bin/true
       - name: Qualify portable runtime through the released CLI
-        run: PATH="/usr/bin:$PATH" node --test tests/forward-compatibility.test.mjs
+        run: PATH="/usr/bin:$PATH" python3 -B tests/forward_compatibility.py
       - name: Remove the job's AppArmor policy
         if: always()
         run: bash .ci/forward-host/.github/ci/bwrap-apparmor.sh remove
