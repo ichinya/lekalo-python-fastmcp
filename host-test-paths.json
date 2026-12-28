@@ -1,4 +1,4 @@
 [
-  "scripts/test-public-fastmcp-scan.mjs",
+  "scripts/test-public-fastmcp-scan.py",
   "tests/fixtures/python-scan/fastmcp"
 ]
